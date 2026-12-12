@@ -1,0 +1,24 @@
+.display-board {
+    text-align: center;
+    padding: 30px;
+    background: #f0f4f8;
+    min-height: 100vh;
+}
+
+.display-board h1 {
+    color: #123456;
+}
+
+.current-token {
+    font-size: 65px;
+    color: #16a085;
+}
+
+.display-board p {
+    background: white;
+    padding: 15px;
+    margin: 10px auto;
+    max-width: 300px;
+    border-radius: 8px;
+    font-size: 20px;
+}
