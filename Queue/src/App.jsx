@@ -1,13 +1,7 @@
-
-import LoginPage from './loginpage.jsx';
-import Register from './components/Register';
+import LoginPage from './loginpage.jsx'
 
 function App() {
-  return (
-    <div>
-      <Register />
-    </div>
-  );
+  return <LoginPage />
 }
 
-export default App;
+export default App
