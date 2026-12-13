@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import "../styles/CustomerPortal.css";
 
-function CustomerPortal({ onGenerateToken }) {
+function CustomerPortal({ onGenerateToken, queue = [] }) {
   const navigate = useNavigate();
 
   const [customerName, setCustomerName] = useState("");
@@ -9,7 +10,17 @@ function CustomerPortal({ onGenerateToken }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const services = ["General", "Account", "Enquiry", "Customer Support"];
+  const services = [
+    { value: "General", label: "General service", icon: "🧾" },
+    { value: "Account", label: "Account services", icon: "💳" },
+    { value: "Enquiry", label: "Information & enquiries", icon: "💬" },
+    { value: "Customer Support", label: "Customer support", icon: "🤝" },
+  ];
+  const waitingCount = queue.filter((token) => token.status === "Waiting").length;
+  const currentServing = queue.find((token) => token.status === "Serving");
+  const currentNumber = currentServing
+    ? currentServing.tokenNumber || currentServing.token || currentServing.id
+    : null;
 
   const handleGenerateToken = async (event) => {
     event.preventDefault();
@@ -47,50 +58,99 @@ function CustomerPortal({ onGenerateToken }) {
 
   return (
     <div className="customer-portal">
-      <div className="customer-header">
-        <h1>QueueFlow</h1>
-        <p>Welcome to our Customer Portal</p>
-        <span>Get your queue token online</span>
-      </div>
+      <header className="customer-topbar">
+        <Link className="customer-brand" to="/" aria-label="QueueFlow home">
+          <span className="customer-brand-icon">Q</span>
+          <span>Queue<span>Flow</span></span>
+        </Link>
+        <Link className="admin-link" to="/">Staff sign in <span aria-hidden="true">↗</span></Link>
+      </header>
 
-      <div className="customer-card">
-        <div className="customer-icon">🎫</div>
+      <main className="customer-layout">
+        <section className="customer-intro">
+          <div className="customer-eyebrow"><span /> SIMPLE. QUICK. ONLINE.</div>
+          <h1>Your time matters.<br /><span>Skip the line.</span></h1>
+          <p className="customer-intro-copy">
+            Join the queue from wherever you are. Create a token and keep an eye
+            on your place without waiting at the counter.
+          </p>
 
-        <h2>Get Your Token</h2>
-        <p>Enter your details to join the queue.</p>
+          <div className="queue-live-card">
+            <div className="queue-live-icon">◷</div>
+            <div>
+              <span className="queue-live-label">LIVE QUEUE</span>
+              <p>
+                {currentNumber
+                  ? `Now serving token #${currentNumber}`
+                  : "The counter is ready for its next customer"}
+              </p>
+            </div>
+            <div className="queue-waiting-count">
+              <strong>{waitingCount}</strong>
+              <span>waiting</span>
+            </div>
+          </div>
 
-        <form onSubmit={handleGenerateToken}>
-          <label>Customer Name</label>
+          <div className="customer-benefits">
+            <div><span>01</span><p><strong>Choose a service</strong>Tell us what you need</p></div>
+            <div><span>02</span><p><strong>Get your token</strong>It only takes a moment</p></div>
+            <div><span>03</span><p><strong>Track your turn</strong>Know when it’s your time</p></div>
+          </div>
+        </section>
 
-          <input
-            type="text"
-            placeholder="Enter your name"
-            value={customerName}
-            onChange={(e) => setCustomerName(e.target.value)}
-            required
-          />
+        <section className="customer-card" aria-labelledby="customer-form-title">
+          <div className="customer-card-heading">
+            <div className="customer-icon">🎟️</div>
+            <span className="form-step">GET STARTED</span>
+            <h2 id="customer-form-title">Get your queue token</h2>
+            <p>Enter your details and we’ll save your place.</p>
+          </div>
 
-          <label>Select Service</label>
+          <form onSubmit={handleGenerateToken}>
+            <label htmlFor="customer-name">Your name</label>
+            <input
+              id="customer-name"
+              type="text"
+              placeholder="e.g. Alex Morgan"
+              value={customerName}
+              onChange={(event) => setCustomerName(event.target.value)}
+              autoComplete="name"
+              maxLength={80}
+              required
+            />
 
-          <select value={service} onChange={(e) => setService(e.target.value)}>
-            {services.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
+            <label htmlFor="customer-service">What can we help you with?</label>
+            <select
+              id="customer-service"
+              value={service}
+              onChange={(event) => setService(event.target.value)}
+            >
+              {services.map((item) => (
+                <option key={item.value} value={item.value}>
+                  {item.icon}  {item.label}
+                </option>
+              ))}
+            </select>
 
-          {error && <p className="error-message">{error}</p>}
+            {error && <p className="error-message" role="alert">{error}</p>}
 
-          <button type="submit" disabled={loading}>
-            {loading ? "Generating..." : "Generate My Token →"}
-          </button>
-        </form>
+            <button type="submit" className="customer-submit" disabled={loading}>
+              {loading ? "Creating your token…" : "Join the queue"}
+              {!loading && <span aria-hidden="true">→</span>}
+            </button>
+          </form>
 
-        <div className="customer-note">
-          💡 Your unique token number will be generated automatically.
-        </div>
-      </div>
+          <div className="customer-note">
+            <span aria-hidden="true">🔒</span>
+            Your information is only used to manage your visit.
+          </div>
+        </section>
+      </main>
+
+      <footer className="customer-footer">
+        <span>© 2026 QueueFlow</span>
+        <span>Thoughtful service starts here.</span>
+      </footer>
     </div>
   );
 }

@@ -107,6 +107,16 @@
   box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
 }
 
+.customer-nav-link {
+  margin-top: 22px;
+  color: #a5b4fc;
+  text-decoration: none;
+}
+
+.customer-nav-link:hover {
+  color: white;
+}
+
 .sidebar-bottom {
   margin-top: auto;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
@@ -715,7 +725,7 @@ tbody tr:last-child td {
 
   .logo > div,
   .menu-label,
-  .nav-item:not(.active),
+  .nav-item:not(.active):not(.customer-nav-link),
   .admin-profile > div:last-child {
     display: none;
   }

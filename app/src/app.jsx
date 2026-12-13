@@ -1,6 +1,9 @@
 
 import { useState, useEffect } from "react";
+import { Link, Route, Routes } from "react-router-dom";
 import "./App.css";
+import CustomerPortal from "./views/CustomerPortal.jsx";
+import CustomerTokenStatus from "./views/CustomerTokenStatus.jsx";
 
 function App() {
   const [activeTab, setActiveTab] = useState("Dashboard");
@@ -50,6 +53,26 @@ function App() {
     setName("");
   };
 
+  const generateCustomerToken = ({ customerName, service }) => {
+    const newToken = {
+      id: tokens.length ? Math.max(...tokens.map(token => token.id)) + 1 : 101,
+      tokenNumber: tokens.length
+        ? Math.max(...tokens.map(token => token.tokenNumber || token.id)) + 1
+        : 101,
+      name: customerName,
+      service,
+      status: "Waiting",
+      time: new Date().toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit"
+      }),
+      createdAt: new Date().toISOString()
+    };
+
+    setTokens(prev => [...prev, newToken]);
+    return newToken;
+  };
+
   const callNext = () => {
     const next = tokens.find(t => t.status === "Waiting");
 
@@ -95,7 +118,24 @@ function App() {
   ];
 
   return (
-    <div className="app-container">
+    <Routes>
+      <Route
+        path="/customer"
+        element={
+          <CustomerPortal
+            queue={tokens}
+            onGenerateToken={generateCustomerToken}
+          />
+        }
+      />
+      <Route
+        path="/customer/token/:tokenId"
+        element={<CustomerTokenStatus queue={tokens} />}
+      />
+      <Route
+        path="*"
+        element={
+          <div className="app-container">
 
       {/* Sidebar */}
       <aside className="sidebar">
@@ -122,6 +162,11 @@ function App() {
               {item.name}
             </button>
           ))}
+
+          <Link className="nav-item customer-nav-link" to="/customer">
+            <span>🧑‍💼</span>
+            Customer Portal
+          </Link>
         </div>
 
         <div className="sidebar-bottom">
@@ -431,7 +476,10 @@ function App() {
         </footer>
 
       </main>
-    </div>
+          </div>
+        }
+      />
+    </Routes>
   );
 }
 

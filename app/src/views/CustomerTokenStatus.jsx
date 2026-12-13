@@ -1,4 +1,5 @@
 import { useParams, Link } from "react-router-dom";
+import "../styles/CustomerPortal.css";
 
 function CustomerTokenStatus({ queue = [] }) {
   const { tokenId } = useParams();
@@ -9,11 +10,20 @@ function CustomerTokenStatus({ queue = [] }) {
 
   if (!customerToken) {
     return (
-      <div className="customer-status">
+      <div className="customer-portal customer-status-page">
+        <header className="customer-topbar">
+          <Link className="customer-brand" to="/" aria-label="QueueFlow home">
+            <span className="customer-brand-icon">Q</span>
+            <span>Queue<span>Flow</span></span>
+          </Link>
+          <Link className="admin-link" to="/">Staff sign in <span aria-hidden="true">↗</span></Link>
+        </header>
         <div className="status-card">
-          <h2>Token Not Found</h2>
-          <p>Your token could not be found.</p>
-          <Link to="/customer">Get a New Token</Link>
+          <div className="customer-icon">🔎</div>
+          <span className="form-step">TOKEN LOOKUP</span>
+          <h2>Token not found</h2>
+          <p>We couldn’t find this token. It may have expired or the link may be incorrect.</p>
+          <Link className="customer-submit status-action" to="/customer">Get a new token <span aria-hidden="true">→</span></Link>
         </div>
       </div>
     );
@@ -21,9 +31,12 @@ function CustomerTokenStatus({ queue = [] }) {
 
   const waitingCustomers = queue
     .filter((item) => item.status === "Waiting")
-    .sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+    .sort((a, b) => (a.tokenNumber || a.id) - (b.tokenNumber || b.id));
 
   const currentServing = queue.find((item) => item.status === "Serving");
+  const currentNumber = currentServing
+    ? currentServing.tokenNumber || currentServing.token || currentServing.id
+    : null;
 
   const waitingPosition =
     customerToken.status === "Waiting"
@@ -39,12 +52,19 @@ function CustomerTokenStatus({ queue = [] }) {
   };
 
   return (
-    <div className="customer-status">
+    <div className="customer-portal customer-status-page">
+      <header className="customer-topbar">
+        <Link className="customer-brand" to="/" aria-label="QueueFlow home">
+          <span className="customer-brand-icon">Q</span>
+          <span>Queue<span>Flow</span></span>
+        </Link>
+        <Link className="admin-link" to="/">Staff sign in <span aria-hidden="true">↗</span></Link>
+      </header>
       <div className="status-card">
-        <div className="customer-icon">🎫</div>
-
-        <h1>Your Queue Token</h1>
-        <p>Thank you for registering with QueueFlow.</p>
+        <div className="customer-icon">🎟️</div>
+        <span className="form-step">YOU’RE IN THE QUEUE</span>
+        <h1>Your token is ready</h1>
+        <p>Thanks, {customerToken.customerName || customerToken.name}. We’ll keep your place for you.</p>
 
         <div className="token-display">
           <span>YOUR TOKEN NUMBER</span>
@@ -72,7 +92,7 @@ function CustomerTokenStatus({ queue = [] }) {
 
         <div className="queue-information">
           <div>
-            <h3>{currentServing ? `#${currentServing.tokenNumber}` : "--"}</h3>
+            <h3>{currentNumber ? `#${currentNumber}` : "--"}</h3>
             <p>Currently Serving</p>
           </div>
 
@@ -94,9 +114,13 @@ function CustomerTokenStatus({ queue = [] }) {
         </div>
 
         <Link to="/customer" className="back-link">
-          Back to Customer Portal
+          ← Get another token
         </Link>
       </div>
+      <footer className="customer-footer">
+        <span>© 2026 QueueFlow</span>
+        <span>Thoughtful service starts here.</span>
+      </footer>
     </div>
   );
 }
