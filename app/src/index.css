@@ -1,29 +1,38 @@
 
+/* =================================
+   GLOBAL THEME
+================================= */
+
 :root {
-  --text: #64748b;
-  --text-h: #172554;
-  --bg: #f5f7ff;
+  --text: #475569;
+  --text-dark: #172554;
+  --heading: #1e1b4b;
+
+  --bg: #f8faff;
+  --white: #ffffff;
   --border: #e2e8f0;
-  --code-bg: #eef2ff;
 
-  --accent: #6366f1;
-  --accent-bg: rgba(99, 102, 241, 0.1);
-  --accent-border: rgba(99, 102, 241, 0.4);
+  --primary: #6366f1;
+  --secondary: #8b5cf6;
+  --accent: #06b6d4;
 
-  --social-bg: #eef2ff;
+  --primary-light: #eef2ff;
 
   --shadow:
-    0 10px 25px rgba(79, 70, 229, 0.08),
+    0 10px 30px rgba(79, 70, 229, 0.08),
     0 4px 10px rgba(15, 23, 42, 0.04);
 
+  --shadow-hover:
+    0 18px 40px rgba(79, 70, 229, 0.16);
+
   --sans: 'Segoe UI', Roboto, Arial, sans-serif;
-  --heading: 'Segoe UI', Roboto, Arial, sans-serif;
   --mono: Consolas, monospace;
 
-  font: 17px/150% var(--sans);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
   letter-spacing: 0.2px;
 
-  color-scheme: light;
   color: var(--text);
   background: var(--bg);
 
@@ -33,120 +42,319 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Body */
-body {
-  margin: 0;
-  background: linear-gradient(135deg, #f5f7ff, #eef2ff);
-  min-height: 100vh;
-}
+/* =================================
+   BODY
+================================= */
 
-/* Main React Container */
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
+* {
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
 }
 
-/* Headings */
-h1, h2 {
-  font-family: var(--heading);
-  font-weight: 700;
-  color: var(--text-h);
+body {
+  min-width: 320px;
+  min-height: 100vh;
+
+  background:
+    radial-gradient(circle at top left, #e0e7ff, transparent 40%),
+    radial-gradient(circle at bottom right, #ede9fe, transparent 40%),
+    #f8faff;
+
+  font-family: var(--sans);
+}
+
+/* =================================
+   MAIN CONTAINER
+================================= */
+
+#root {
+  width: 100%;
+  max-width: 1200px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 25px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* =================================
+   HEADINGS
+================================= */
+
+h1, h2, h3 {
+  color: var(--heading);
+  font-weight: 750;
+  line-height: 1.25;
 }
 
 h1 {
-  font-size: 48px;
-  letter-spacing: -1.5px;
-  margin: 32px 0;
+  font-size: clamp(32px, 5vw, 52px);
+  letter-spacing: -1.8px;
+  margin: 30px 0;
+
+  background: linear-gradient(
+    135deg,
+    #4338ca,
+    #8b5cf6,
+    #06b6d4
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 h2 {
-  font-size: 25px;
-  line-height: 125%;
-  margin: 0 0 12px;
+  font-size: 26px;
+  margin-bottom: 15px;
 }
 
-/* Paragraph */
+h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
 p {
-  margin: 0;
+  color: var(--text);
+  margin-bottom: 10px;
 }
 
-/* Buttons */
+/* =================================
+   BUTTONS
+================================= */
+
 button {
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  padding: 13px 28px;
+
+  background: linear-gradient(
+    135deg,
+    var(--primary),
+    var(--secondary)
+  );
+
   color: white;
   border: none;
-  padding: 12px 25px;
-  border-radius: 10px;
-  font-size: 16px;
-  font-weight: 600;
+  border-radius: 12px;
+
+  font-size: 15px;
+  font-weight: 650;
+
   cursor: pointer;
+
+  box-shadow: 0 6px 18px rgba(99, 102, 241, 0.25);
+
   transition: all 0.3s ease;
-  box-shadow: 0 5px 15px rgba(99, 102, 241, 0.2);
 }
 
 button:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+
+  box-shadow:
+    0 10px 25px rgba(99, 102, 241, 0.35);
 }
 
-/* Input Fields */
-input, select, textarea {
+button:active {
+  transform: scale(0.97);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =================================
+   INPUT FIELDS
+================================= */
+
+input,
+select,
+textarea {
   width: 100%;
-  padding: 12px 15px;
+  padding: 14px 16px;
+
+  background: rgba(255, 255, 255, 0.9);
+
   border: 1px solid var(--border);
-  border-radius: 10px;
-  background: white;
+  border-radius: 12px;
+
   color: #1e293b;
+  font-family: var(--sans);
   font-size: 15px;
+
   outline: none;
-  box-sizing: border-box;
-  transition: 0.3s ease;
+
+  transition: all 0.3s ease;
 }
 
-input:focus, select:focus, textarea:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-bg);
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: #a5b4fc;
 }
 
-/* Code Blocks */
-code, .counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 6px;
-  color: var(--text-h);
-}
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--primary);
 
-code {
-  font-size: 15px;
-  padding: 5px 9px;
-  background: var(--code-bg);
-}
+  box-shadow:
+    0 0 0 4px rgba(99, 102, 241, 0.12);
 
-/* Cards */
-.card {
   background: white;
-  padding: 25px;
-  border-radius: 16px;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+/* =================================
+   CARDS
+================================= */
+
+.card {
+  width: 100%;
+  padding: 28px;
+
+  background: rgba(255, 255, 255, 0.9);
+
+  border: 1px solid rgba(199, 210, 254, 0.7);
+  border-radius: 20px;
+
   box-shadow: var(--shadow);
-  border: 1px solid #e8eaff;
-  transition: 0.3s ease;
+
+  transition: all 0.35s ease;
 }
 
 .card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 14px 30px rgba(79, 70, 229, 0.12);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+  border-color: #a5b4fc;
 }
 
-/* Responsive Design */
+/* =================================
+   CODE BLOCKS
+================================= */
+
+code,
+.counter {
+  font-family: var(--mono);
+  display: inline-flex;
+
+  border-radius: 8px;
+
+  color: #4338ca;
+}
+
+code {
+  font-size: 14px;
+  padding: 6px 10px;
+  background: #eef2ff;
+}
+
+/* =================================
+   LINKS
+================================= */
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--secondary);
+}
+
+/* =================================
+   FORM LAYOUT
+================================= */
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+label {
+  color: var(--text-dark);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+/* =================================
+   SMOOTH ANIMATIONS
+================================= */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  animation: fadeIn 0.6s ease;
+}
+
+/* =================================
+   SCROLLBAR
+================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    var(--primary),
+    var(--secondary)
+  );
+
+  border-radius: 10px;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
 @media (max-width: 1024px) {
+  #root {
+    padding: 20px;
+  }
+
   h1 {
-    font-size: 36px;
+    font-size: 38px;
+  }
+
+  .card {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 600px) {
+  #root {
+    padding: 15px;
+  }
+
+  h1 {
+    font-size: 30px;
     margin: 20px 0;
   }
 
@@ -154,25 +362,30 @@ code {
     font-size: 21px;
   }
 
-  body {
-    font-size: 16px;
+  h3 {
+    font-size: 18px;
   }
 
   .card {
     padding: 18px;
-  }
-}
-
-@media (max-width: 600px) {
-  h1 {
-    font-size: 29px;
-  }
-
-  h2 {
-    font-size: 19px;
+    border-radius: 15px;
   }
 
   button {
     width: 100%;
+  }
+}
+
+/* =================================
+   ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
