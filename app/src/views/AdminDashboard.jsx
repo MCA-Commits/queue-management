@@ -1,10 +1,9 @@
-import React from "react";
 import { getStatistics } from "../controllers/AdminController";
 import "../styles/Dashboard.css";
 
 function AdminDashboard({ queue, onNext, onReset }) {
 
-    const stats = getStatistics(queue);
+    const stats = getStatistics(Array.isArray(queue) ? queue : []);
 
     return (
         <div className="dashboard">

@@ -1,5 +1,5 @@
 
-import React from "react";
+import "../styles/QueueManagement.css";
 
 function QueueManagement({ queue, onRemove }) {
 

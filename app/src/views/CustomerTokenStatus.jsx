@@ -1,4 +1,3 @@
-import React from "react";
 import { useParams, Link } from "react-router-dom";
 
 function CustomerTokenStatus({ queue = [] }) {
@@ -49,13 +48,13 @@ function CustomerTokenStatus({ queue = [] }) {
 
         <div className="token-display">
           <span>YOUR TOKEN NUMBER</span>
-          <h2>#{customerToken.tokenNumber}</h2>
+          <h2>#{customerToken.tokenNumber || customerToken.token || customerToken.id}</h2>
         </div>
 
         <div className="customer-details">
           <p>
             <strong>Customer:</strong>
-            {customerToken.customerName}
+            {customerToken.customerName || customerToken.name}
           </p>
 
           <p>

@@ -1,6 +1,5 @@
 
-import React from "react";
-import "../styles/QueueHistory.css";
+import "../styles/History.css";
 
 function QueueHistory({ history, onClear }) {
     return (
@@ -25,8 +24,8 @@ function QueueHistory({ history, onClear }) {
                 <tbody>
                     {history.map((customer) => (
                         <tr key={customer.id}>
-                            <td>{customer.token}</td>
-                            <td>{customer.name}</td>
+                            <td>{customer.tokenNumber || customer.token || customer.id}</td>
+                            <td>{customer.customerName || customer.name}</td>
                             <td>{customer.status}</td>
                             <td>{customer.completedAt}</td>
                         </tr>

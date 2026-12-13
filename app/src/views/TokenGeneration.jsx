@@ -1,5 +1,5 @@
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { generateToken } from "../controllers/TokenController";
 import "../styles/TokenGeneration.css";
 
