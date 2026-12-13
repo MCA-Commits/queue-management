@@ -4,12 +4,12 @@ import { Link, Navigate, Route, Routes } from "react-router-dom";
 import "./App.css";
 import CustomerPortal from "./views/CustomerPortal.jsx";
 import CustomerTokenStatus from "./views/CustomerTokenStatus.jsx";
-import AdminLogin from "./views/AdminLogin.jsx";
+import CustomerLogin from "./views/CustomerLogin.jsx";
 import AccessHome from "./views/AccessHome.jsx";
 import { useAuth } from "./auth/useAuth.js";
 
 function App() {
-  const { user, isAdmin, loading, signOut, sessionError } = useAuth();
+  const { user, loading, sessionError } = useAuth();
   const [activeTab, setActiveTab] = useState("Dashboard");
   const [tokens, setTokens] = useState([
     { id: 101, name: "Arun Kumar", service: "General", status: "Waiting", time: "09:00 AM" },
@@ -22,7 +22,6 @@ function App() {
   const [service, setService] = useState("General");
   const [search, setSearch] = useState("");
   const [currentTime, setCurrentTime] = useState(new Date());
-  const [authActionError, setAuthActionError] = useState("");
 
   useEffect(() => {
     const timer = setInterval(() => setCurrentTime(new Date()), 1000);
@@ -111,15 +110,6 @@ function App() {
     );
   };
 
-  const handleSignOut = async () => {
-    setAuthActionError("");
-    try {
-      await signOut();
-    } catch (error) {
-      setAuthActionError(error.message || "Unable to sign out. Please try again.");
-    }
-  };
-
   const filteredTokens = tokens.filter(t =>
     t.name.toLowerCase().includes(search.toLowerCase()) ||
     String(t.id).includes(search)
@@ -133,23 +123,35 @@ function App() {
 
   return (
     <Routes>
+      <Route path="/customer/login" element={<CustomerLogin />} />
       <Route
         path="/customer"
         element={
-          <CustomerPortal
-            queue={tokens}
-            onGenerateToken={generateCustomerToken}
-          />
+          loading ? (
+            <main className="auth-loading" aria-live="polite">Checking your sign-in…</main>
+          ) : !user ? (
+            <Navigate to="/customer/login" replace />
+          ) : (
+            <CustomerPortal
+              queue={tokens}
+              onGenerateToken={generateCustomerToken}
+            />
+          )
         }
       />
       <Route
         path="/customer/token/:tokenId"
-        element={<CustomerTokenStatus queue={tokens} />}
+        element={
+          loading ? (
+            <main className="auth-loading" aria-live="polite">Checking your sign-in…</main>
+          ) : !user ? (
+            <Navigate to="/customer/login" replace />
+          ) : (
+            <CustomerTokenStatus queue={tokens} />
+          )
+        }
       />
-      <Route
-        path="/admin/login"
-        element={<AdminLogin />}
-      />
+      <Route path="/admin/login" element={<Navigate to="/admin" replace />} />
       <Route
         path="/"
         element={<AccessHome />}
@@ -157,11 +159,6 @@ function App() {
       <Route
         path="/admin"
         element={
-          loading ? (
-            <main className="auth-loading" aria-live="polite">Checking your sign-in…</main>
-          ) : !isAdmin ? (
-            <Navigate to="/admin/login" replace />
-          ) : (
           <div className="app-container">
 
       {/* Sidebar */}
@@ -198,15 +195,12 @@ function App() {
 
         <div className="sidebar-bottom">
           <div className="admin-profile">
-            <div className="avatar">{user.email?.charAt(0).toUpperCase() || "A"}</div>
+            <div className="avatar">A</div>
             <div>
-              <h4>{user.email}</h4>
-              <p>Authenticated Admin</p>
+              <h4>Administrator</h4>
+              <p>Admin access</p>
             </div>
           </div>
-          <button className="sign-out-btn" type="button" onClick={handleSignOut}>
-            <span aria-hidden="true">↪</span> Sign out
-          </button>
         </div>
       </aside>
 
@@ -230,9 +224,9 @@ function App() {
           </div>
         </header>
 
-        {(authActionError || sessionError) && (
+        {sessionError && (
           <p className="auth-inline-error" role="alert">
-            {authActionError || sessionError}
+            {sessionError}
           </p>
         )}
 
@@ -513,7 +507,6 @@ function App() {
 
       </main>
           </div>
-          )
         }
       />
       <Route path="*" element={<Navigate to="/" replace />} />
