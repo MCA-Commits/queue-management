@@ -1,0 +1,89 @@
+
+/* Queue Management Main Container */
+.queue-container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: #f8fafc;
+    border-radius: 12px;
+    font-family: Arial, sans-serif;
+}
+
+/* Main Heading */
+.queue-container h2 {
+    text-align: center;
+    color: #1e293b;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+/* Waiting Count */
+.queue-container h3 {
+    color: #2563eb;
+    background-color: #dbeafe;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* Customer Card */
+.customer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: white;
+    padding: 18px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* Token Number */
+.customer h4 {
+    color: #2563eb;
+    font-size: 20px;
+    margin: 0;
+}
+
+/* Customer Details */
+.customer p {
+    color: #475569;
+    font-size: 14px;
+    margin: 5px;
+}
+
+/* Remove Button */
+.customer button {
+    background-color: #ef4444;
+    color: white;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* Button Hover */
+.customer button:hover {
+    background-color: #dc2626;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .queue-container {
+        margin: 15px;
+        padding: 15px;
+    }
+
+    .customer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .customer button {
+        width: 100%;
+    }
+}
