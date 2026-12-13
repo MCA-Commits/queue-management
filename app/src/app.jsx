@@ -1,11 +1,15 @@
 
 import { useState, useEffect } from "react";
-import { Link, Route, Routes } from "react-router-dom";
+import { Link, Navigate, Route, Routes } from "react-router-dom";
 import "./App.css";
 import CustomerPortal from "./views/CustomerPortal.jsx";
 import CustomerTokenStatus from "./views/CustomerTokenStatus.jsx";
+import AdminLogin from "./views/AdminLogin.jsx";
+import AccessHome from "./views/AccessHome.jsx";
+import { useAuth } from "./auth/useAuth.js";
 
 function App() {
+  const { user, isAdmin, loading, signOut, sessionError } = useAuth();
   const [activeTab, setActiveTab] = useState("Dashboard");
   const [tokens, setTokens] = useState([
     { id: 101, name: "Arun Kumar", service: "General", status: "Waiting", time: "09:00 AM" },
@@ -18,6 +22,7 @@ function App() {
   const [service, setService] = useState("General");
   const [search, setSearch] = useState("");
   const [currentTime, setCurrentTime] = useState(new Date());
+  const [authActionError, setAuthActionError] = useState("");
 
   useEffect(() => {
     const timer = setInterval(() => setCurrentTime(new Date()), 1000);
@@ -106,6 +111,15 @@ function App() {
     );
   };
 
+  const handleSignOut = async () => {
+    setAuthActionError("");
+    try {
+      await signOut();
+    } catch (error) {
+      setAuthActionError(error.message || "Unable to sign out. Please try again.");
+    }
+  };
+
   const filteredTokens = tokens.filter(t =>
     t.name.toLowerCase().includes(search.toLowerCase()) ||
     String(t.id).includes(search)
@@ -133,8 +147,21 @@ function App() {
         element={<CustomerTokenStatus queue={tokens} />}
       />
       <Route
-        path="*"
+        path="/admin/login"
+        element={<AdminLogin />}
+      />
+      <Route
+        path="/"
+        element={<AccessHome />}
+      />
+      <Route
+        path="/admin"
         element={
+          loading ? (
+            <main className="auth-loading" aria-live="polite">Checking your sign-in…</main>
+          ) : !isAdmin ? (
+            <Navigate to="/admin/login" replace />
+          ) : (
           <div className="app-container">
 
       {/* Sidebar */}
@@ -171,12 +198,15 @@ function App() {
 
         <div className="sidebar-bottom">
           <div className="admin-profile">
-            <div className="avatar">A</div>
+            <div className="avatar">{user.email?.charAt(0).toUpperCase() || "A"}</div>
             <div>
-              <h4>Administrator</h4>
-              <p>System Admin</p>
+              <h4>{user.email}</h4>
+              <p>Authenticated Admin</p>
             </div>
           </div>
+          <button className="sign-out-btn" type="button" onClick={handleSignOut}>
+            <span aria-hidden="true">↪</span> Sign out
+          </button>
         </div>
       </aside>
 
@@ -199,6 +229,12 @@ function App() {
             </div>
           </div>
         </header>
+
+        {(authActionError || sessionError) && (
+          <p className="auth-inline-error" role="alert">
+            {authActionError || sessionError}
+          </p>
+        )}
 
         {/* Dashboard */}
         {activeTab === "Dashboard" && (
@@ -477,8 +513,10 @@ function App() {
 
       </main>
           </div>
+          )
         }
       />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }

@@ -16,7 +16,7 @@ function CustomerTokenStatus({ queue = [] }) {
             <span className="customer-brand-icon">Q</span>
             <span>Queue<span>Flow</span></span>
           </Link>
-          <Link className="admin-link" to="/">Staff sign in <span aria-hidden="true">↗</span></Link>
+          <Link className="admin-link" to="/admin/login">Staff sign in <span aria-hidden="true">↗</span></Link>
         </header>
         <div className="status-card">
           <div className="customer-icon">🔎</div>
@@ -58,7 +58,7 @@ function CustomerTokenStatus({ queue = [] }) {
           <span className="customer-brand-icon">Q</span>
           <span>Queue<span>Flow</span></span>
         </Link>
-        <Link className="admin-link" to="/">Staff sign in <span aria-hidden="true">↗</span></Link>
+        <Link className="admin-link" to="/admin/login">Staff sign in <span aria-hidden="true">↗</span></Link>
       </header>
       <div className="status-card">
         <div className="customer-icon">🎟️</div>

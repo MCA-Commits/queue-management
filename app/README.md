@@ -62,6 +62,19 @@ To create a production build:
 npm run build
 ```
 
+## Admin authentication setup
+
+The app home (`/`) offers separate customer and staff entry points. Customers can get a queue token at `/customer` without an account. Staff sign in at `/admin/login`; the protected admin dashboard is at `/admin`. The admin area uses Supabase email/password authentication. To configure local sign-in:
+
+1. Create a Supabase project and copy its project URL and publishable/anon key.
+2. Copy `app/.env.example` to `app/.env.local` and fill in `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
+3. Restart the Vite server.
+4. Create staff users in Supabase Auth and assign `app_metadata.role` the value `admin` using a trusted server-side Supabase Admin API call.
+
+The app only grants the admin interface to authenticated users carrying the trusted `admin` app-metadata role. Do not put a Supabase service-role key in this frontend or in any `VITE_` variable. Disable public sign-ups in Supabase if only staff should have accounts.
+
+Queue data is still held in browser memory. Authentication protects the admin interface, but persistent/shared queue data requires a backend database and server-side authorization policies before handling real customer data.
+
 ## Team & Contributions
 
 | Member | GitHub | Worked On |
