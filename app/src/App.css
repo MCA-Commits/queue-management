@@ -34,7 +34,7 @@
   align-items: center;
   gap: 12px;
   padding: 0 8px 35px;
-  border-bottom: 1px solid rgba(255,255,255,0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .logo-icon {
@@ -97,19 +97,19 @@
 }
 
 .nav-item:hover {
-  background: rgba(255,255,255,0.09);
+  background: rgba(255, 255, 255, 0.09);
   color: white;
 }
 
 .nav-item.active {
   background: #2563eb;
   color: white;
-  box-shadow: 0 5px 15px rgba(37,99,235,0.3);
+  box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
 }
 
 .sidebar-bottom {
   margin-top: auto;
-  border-top: 1px solid rgba(255,255,255,0.12);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
   padding-top: 22px;
 }
 
@@ -261,12 +261,12 @@
   font-weight: 650;
   cursor: pointer;
   transition: 0.25s ease;
-  box-shadow: 0 5px 12px rgba(37,99,235,0.18);
+  box-shadow: 0 5px 12px rgba(37, 99, 235, 0.18);
 }
 
 .primary-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(37,99,235,0.3);
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.3);
 }
 
 .text-btn {
@@ -340,7 +340,7 @@
 
 .stat-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 10px 25px rgba(15,23,42,0.06);
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
 }
 
 .stat-icon {
@@ -402,7 +402,7 @@
   padding: 23px;
   border-radius: 12px;
   border: 1px solid #edf0f6;
-  box-shadow: 0 3px 12px rgba(15,23,42,0.02);
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.02);
   margin-bottom: 20px;
 }
 
@@ -582,7 +582,7 @@ tbody tr:last-child td {
 .search-input:focus {
   border-color: #3b82f6;
   background: white;
-  box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
 }
 
 /* =====================================
@@ -653,7 +653,7 @@ tbody tr:last-child td {
 .token-form-card select:focus {
   border-color: #3b82f6;
   background: white;
-  box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
 }
 
 .token-note {
@@ -845,5 +845,153 @@ tbody tr:last-child td {
 
   .primary-btn {
     padding: 11px 14px;
+  }
+}
+
+.customer-portal,
+.customer-status {
+  min-height: 100vh;
+  background: #f4f6fc;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+}
+
+.customer-header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.customer-header h1 {
+  color: #2563eb;
+  font-size: 32px;
+}
+
+.customer-header p,
+.customer-header span {
+  color: #64748b;
+}
+
+.customer-card,
+.status-card {
+  background: white;
+  width: 100%;
+  max-width: 550px;
+  padding: 35px;
+  border-radius: 16px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+  text-align: center;
+}
+
+.customer-icon {
+  font-size: 45px;
+  margin-bottom: 15px;
+}
+
+.customer-card form {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.customer-card input,
+.customer-card select {
+  padding: 14px;
+  border: 1px solid #dbe2ea;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.customer-card button {
+  padding: 15px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.customer-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.customer-note,
+.status-message {
+  background: #eff6ff;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 20px;
+  color: #2563eb;
+}
+
+.token-display {
+  background: #eff6ff;
+  padding: 25px;
+  border-radius: 12px;
+  margin: 25px 0;
+}
+
+.token-display h2 {
+  font-size: 42px;
+  color: #2563eb;
+}
+
+.customer-details {
+  text-align: left;
+  line-height: 2;
+}
+
+.customer-details p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.waiting {
+  color: #d97706;
+}
+
+.serving {
+  color: #16a34a;
+}
+
+.completed {
+  color: #2563eb;
+}
+
+.queue-information {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.queue-information div {
+  background: #f8fafc;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 20px;
+  color: #2563eb;
+}
+
+.error-message {
+  color: #dc2626;
+}
+
+@media (max-width: 480px) {
+  .customer-card,
+  .status-card {
+    padding: 22px;
   }
 }
