@@ -9,16 +9,16 @@ function AdminLogin() {
     configured,
     isAdmin,
     loading,
+    localAdminEnabled,
     sessionError,
     signIn,
-    signOut,
+    signInLocalAdmin,
     user,
   } = useAuth();
-  const [email, setEmail] = useState("");
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
-  const [signOutError, setSignOutError] = useState("");
 
   if (loading) {
     return <main className="auth-loading" aria-live="polite">Checking your sign-in…</main>;
@@ -34,7 +34,11 @@ function AdminLogin() {
     setSubmitting(true);
 
     try {
-      await signIn(email.trim(), password);
+      if (localAdminEnabled) {
+        signInLocalAdmin(username.trim(), password);
+      } else {
+        await signIn(username.trim(), password);
+      }
     } catch (signInError) {
       setError(signInError.message || "Unable to sign in. Please try again.");
     } finally {
@@ -42,39 +46,29 @@ function AdminLogin() {
     }
   };
 
-  const handleSignOut = async () => {
-    setSignOutError("");
-    try {
-      await signOut();
-    } catch (signOutFailure) {
-      setSignOutError(signOutFailure.message || "Unable to sign out. Please try again.");
-    }
-  };
-
   return (
     <main className="admin-auth-page">
       <header className="auth-topbar">
-        <Link className="auth-brand" to="/customer" aria-label="QueueFlow customer portal">
+        <Link className="auth-brand" to="/" aria-label="QueueFlow home">
           <span className="auth-brand-icon">Q</span>
           <span>Queue<span>Flow</span></span>
         </Link>
-        <Link className="auth-customer-link" to="/customer">Customer portal <span aria-hidden="true">↗</span></Link>
+        <Link className="auth-customer-link" to="/customer/login">Customer sign in <span aria-hidden="true">↗</span></Link>
       </header>
 
       <section className="auth-card" aria-labelledby="admin-login-title">
         <div className="auth-icon" aria-hidden="true">🔐</div>
         <span className="auth-eyebrow">STAFF ACCESS</span>
-        <h1 id="admin-login-title">Welcome back</h1>
-        <p className="auth-description">Sign in to securely manage your queue.</p>
+        <h1 id="admin-login-title">Admin sign in</h1>
+        <p className="auth-description">Sign in to manage your queue.</p>
 
         {user && !isAdmin && (
           <div className="auth-access-denied" role="alert">
-            This account is signed in, but it does not have the admin role. Ask your project administrator to grant staff access, then sign out and try again.
-            <button type="button" onClick={handleSignOut}>Sign out</button>
+            This signed-in account does not have admin access.
           </div>
         )}
 
-        {!configured && (
+        {!configured && !localAdminEnabled && (
           <div className="auth-setup-notice" role="status">
             Admin sign-in isn’t configured yet. {configError}
           </div>
@@ -82,18 +76,19 @@ function AdminLogin() {
 
         {sessionError && <p className="auth-error" role="alert">{sessionError}</p>}
         {error && <p className="auth-error" role="alert">{error}</p>}
-        {signOutError && <p className="auth-error" role="alert">{signOutError}</p>}
 
-        {configured && !user && (
+        {(configured || localAdminEnabled) && (
           <form onSubmit={handleSubmit}>
-            <label htmlFor="admin-email">Email address</label>
+            <label htmlFor="admin-username">
+              {localAdminEnabled ? "Username" : "Email address"}
+            </label>
             <input
-              id="admin-email"
-              type="email"
+              id="admin-username"
+              type={localAdminEnabled ? "text" : "email"}
               autoComplete="username"
-              placeholder="name@company.com"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
+              placeholder={localAdminEnabled ? "admin" : "name@company.com"}
+              value={username}
+              onChange={(event) => setUsername(event.target.value)}
               required
             />
 
@@ -109,14 +104,16 @@ function AdminLogin() {
             />
 
             <button type="submit" disabled={submitting}>
-              {submitting ? "Signing in…" : "Sign in to admin"}
+              {submitting ? "Signing in…" : "Sign in"}
               {!submitting && <span aria-hidden="true">→</span>}
             </button>
           </form>
         )}
 
         <p className="auth-security-note">
-          Admin access is managed through Supabase Authentication.
+          {localAdminEnabled
+            ? "Local development credentials: admin / 12345678. This login only works on the development server."
+            : "Admin access is managed through Supabase Authentication."}
         </p>
       </section>
 

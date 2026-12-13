@@ -5,11 +5,12 @@ import "./App.css";
 import CustomerPortal from "./views/CustomerPortal.jsx";
 import CustomerTokenStatus from "./views/CustomerTokenStatus.jsx";
 import CustomerLogin from "./views/CustomerLogin.jsx";
+import AdminLogin from "./views/AdminLogin.jsx";
 import AccessHome from "./views/AccessHome.jsx";
 import { useAuth } from "./auth/useAuth.js";
 
 function App() {
-  const { user, loading, sessionError } = useAuth();
+  const { user, isAdmin, loading, sessionError } = useAuth();
   const [activeTab, setActiveTab] = useState("Dashboard");
   const [tokens, setTokens] = useState([
     { id: 101, name: "Arun Kumar", service: "General", status: "Waiting", time: "09:00 AM" },
@@ -151,7 +152,7 @@ function App() {
           )
         }
       />
-      <Route path="/admin/login" element={<Navigate to="/admin" replace />} />
+      <Route path="/admin/login" element={<AdminLogin />} />
       <Route
         path="/"
         element={<AccessHome />}
@@ -159,6 +160,11 @@ function App() {
       <Route
         path="/admin"
         element={
+          loading ? (
+            <main className="auth-loading" aria-live="polite">Checking your sign-in…</main>
+          ) : !isAdmin ? (
+            <Navigate to="/admin/login" replace />
+          ) : (
           <div className="app-container">
 
       {/* Sidebar */}
@@ -507,6 +513,7 @@ function App() {
 
       </main>
           </div>
+          )
         }
       />
       <Route path="*" element={<Navigate to="/" replace />} />

@@ -64,14 +64,16 @@ npm run build
 
 ## Local customer authentication setup
 
-The app home (`/`) offers separate customer and staff entry points. Customers sign in at `/customer/login` before using `/customer`; the admin dashboard at `/admin` does not require sign-in. Customer authentication uses Supabase email/password. To configure local sign-in:
+The app home (`/`) offers separate customer and staff sign-in entry points. Customers sign in at `/customer/login` before using `/customer`; staff sign in at `/admin/login` before opening the protected dashboard at `/admin`. Supabase email/password authentication is used when configured:
 
 1. Create a Supabase project and copy its project URL and publishable/anon key.
 2. Copy `app/.env.example` to `app/.env.local` and fill in `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
 3. Restart the Vite server.
-4. Create customer users in Supabase Auth.
+4. Create customer users in Supabase Auth. Admin users also need `app_metadata.role` set to `admin` by a trusted server-side Supabase Admin API call.
 
-Do not put a Supabase service-role key in this frontend or in any `VITE_` variable. The admin interface is intentionally open without authentication.
+Do not put a Supabase service-role key in this frontend or in any `VITE_` variable.
+
+Without Supabase configuration, the development server provides a local-only customer demo sign-in (email only) and admin credentials (`admin` / `12345678`). These do not authenticate real accounts and are unavailable in production builds.
 
 Queue data is still held in browser memory, so it is only shared within the current running app session.
 
