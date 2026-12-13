@@ -1,19 +1,78 @@
-# React + Vite
+# QueueFlow
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A lightweight customer queue and token management web app built with React and Vite[cite: 1, 2]. Built to replace manual token slips at service counters—staff can generate tokens, track waiting vs. active customers, call the next person in line, and clear out completed requests without clutter[cite: 1, 3, 4].
 
-Currently, two official plugins are available:
+## Preview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### Admin Dashboard
+![Admin Dashboard](../assets/dashboard.jpeg)
 
-## React Compiler
+### Queue Management
+![Queue Management](../assets/queue-management.jpeg)
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+### Generate Token
+![Generate Token](../assets/customer-token.jpeg)
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+### System Architecture
+![System Architecture](../assets/diagram.jpeg)
 
-## Expanding the ESLint configuration
+*(Save your screenshots inside a `screenshots/` folder in the root of your repo with these filenames, or update the image paths to match where you store them.)*
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## What it does
+
+- **Generate tokens:** Enter a customer name, pick a service type (`General Service`, `Account`, `Enquiry`), and issue a sequential token (`#101`, `#102`, etc.)[cite: 1, 4].
+- **Admin dashboard:** Live counts for total, waiting, currently serving, and completed tokens, plus quick buttons to jump straight to common actions[cite: 3].
+- **Manage the queue:** Call the next waiting customer, mark active tokens as complete, remove no-shows, and search by token number or customer name[cite: 4].
+- **Display board & history:** Separate views for a customer-facing display screen and a log of past queue activity[cite: 2].
+
+## How it's structured
+
+The app splits UI views from the state/logic layer:
+
+- **Views (`src/`)**
+  - `main.jsx` — React entry point
+  - `app.jsx` — Main shell, sidebar navigation, dashboard, and inline token/queue views
+  - `TokenGeneration.jsx` — Customer registration and token creation form
+  - `QueueManagement.jsx` — Full queue table with search, `Call Next`, `Complete`, and delete actions
+  - `DisplayBoard.jsx` — Live status board view
+  - `QueueHistory.jsx` — Past tokens and history reset
+- **Controllers & Models (`src/`)**
+  - `TokenController.js` — Handles token creation and status updates
+  - `QueueModel.js` — Manages active and waiting queue state
+  - `HistoryModel.js` — Stores and clears completed queue records[cite: 2, 4]
+
+*(Adjust the folder paths above if your files are organized inside `components/`, `models/`, or `controllers/` subfolders.)*
+
+## Running locally
+
+Make sure you have **Node.js** (v18+) installed.
+
+```bash
+git clone [https://github.com/MCA-Commits/queue-management.git](https://github.com/MCA-Commits/queue-management.git)
+cd queue-management
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173` in your browser[cite: 1, 4].
+
+To create a production build:
+
+```bash
+npm run build
+```
+
+## Team & Contributions
+
+| Member | GitHub | Worked On |
+| :--- | :--- | :--- |
+| Member 1 | `@username1` | Dashboard layout, `app.jsx`, and `QueueManagement.jsx` (search, Call Next, complete/cancel actions) |
+| Member 2 | `@username2` | `TokenGeneration.jsx` and `TokenController.js` (customer form and auto token numbering) |
+| Member 3 | `@username3` | `QueueModel.js`, `HistoryModel.js`, and `QueueHistory.jsx` (queue state and history tracking) |
+| Member 4 | `@username4` | `DisplayBoard.jsx`, UI styling, and testing[cite: 1, 2, 3, 4] |
+
+## Contributing
+
+1. Create a new branch (`git checkout -b fix/search-filter`)
+2. Make your changes and commit them (`git commit -m "Fix token search case sensitivity"`)
+3. Push to your branch and open a Pull Request
